@@ -11,6 +11,8 @@ The target is the feel of product feature videos from Figma, Payload, Linear and
 
 HyperFrames has its own skills for the technical side (composition format, GSAP timing, lint, preview, render). Install them if missing with `npx skills add heygen-com/hyperframes -y` and follow them for anything about how to render. Lessons from past runs that depend on the HyperFrames version or on a product's build are in `references/hyperframes-notes.md`. Read it before building and apply only the notes that match the current project. Verify a version specific workaround when you actually need it, and update or remove outdated notes when you meet them. This skill decides what the video says, what it looks like and how it moves.
 
+If the video teaches a task (a how-to, a training walkthrough, a help video opened from inside the product) rather than sells the product, read `references/how-to-videos.md` before the interview. It keeps section 1 and changes the defaults that only suit a product film: narration as the clock, a step rail instead of no text, the viewer's own login, 1 to 2 minute length, captions and chapters.
+
 The order is fixed: gather context, interview, video brief, shot list, build. Never start drafting a video brief or a shot list before the interview is done.
 
 Two kinds of rules are kept apart on purpose. Section 1 holds the requirements that apply to every product. Section 6 holds the default style, the look this skill reaches for first: a floating window on a backdrop, lifted out elements, camera pushes. The default style is a starting point. The brand, the destination, the references or the user can change any of it, and when a video departs from it, say so in the video brief and choose the alternative on purpose.
@@ -25,7 +27,7 @@ These hold whatever the style. Each lives here once; the later sections and the 
 - **Readable.** Everything the viewer must read is readable at phone size. If it is too small as a thumbnail, lift it out as its own element or remove it. Simplify captured text only when a fully real screen is too busy: keep real words on what the story is about, let the surrounding text become soft placeholder bars, keep real anything the cursor touches, and never blur out the labels that make a flow honest.
 - **Smooth.** Nothing pops, cuts or stalls. Everything travels on eased paths in one consistent family (section 7).
 - **Time to read.** Hold times come from the time budget in section 9. If the budget does not fit the place, cut content, never reading time.
-- **One message, works muted.** One message per video, carried by the UI and any staged text without sound. Most people watch muted.
+- **One message, works muted.** One message per video, carried by the UI and any staged text without sound. Most people watch muted. A narrated how-to video carries its message in the voice and ships a caption file instead.
 - **A film, not a recording.** The staged feel comes from camera, lifted out elements and a deliberate frame. Section 6 gives the default way to get there.
 
 ## 2. Gather context
@@ -64,7 +66,7 @@ Ask before drafting. Use the question tool if one is available, otherwise ask in
 
 Always settle, but only ask what is still open. Purpose and main message (questions 1 and 2) must be established before the video brief. If the user's messages, the conversation, the project or a saved video brief already establish one of them, do not ask it again: state it back in one line as an assumption and let the brief confirmation correct it. If only half is known, ask only the missing half.
 
-1. **Purpose and place.** Where will this video live and what should it lead to? Examples: LinkedIn post to show skill and win clients, hero loop on a landing page, YouTube B-roll, launch video for a client, sales follow up. The place decides length, format, sound and how much explaining is needed, and what should happen next (book a call, try it, remember the studio, simply get it) sets the last shot.
+1. **Purpose and place.** Where will this video live and what should it lead to? Examples: LinkedIn post to show skill and win clients, hero loop on a landing page, YouTube B-roll, launch video for a client, sales follow up, a help video inside the product (see `references/how-to-videos.md`). The place decides length, format, sound and how much explaining is needed, and what should happen next (book a call, try it, remember the studio, simply get it) sets the last shot.
 2. **Main message.** After watching, what is the one thing the viewer should understand or feel? Offer 2 or 3 candidate messages drawn from the product's real features and copy. If nothing in the project suggests one, ask for it directly. A video with two messages has none.
 
 Ask only when it applies:
@@ -266,12 +268,14 @@ Pitfalls:
 
 ### B. Any web app that runs locally (Next.js, Payload admin, server rendered, other frameworks)
 
-Works when you can start the app locally with seeded or dev data. Never point it at production.
+Works when you can start the app locally with seeded or dev data, or log in to a staging copy. Never point it at production. A flow that changes real records (an edit, an approval, a publish) must put them back through the same flow afterwards and check the result equals the original.
 
 1. Start the app with realistic seed data.
 2. Drive the flow in a headless browser (Playwright is usually installed) with real clicks and typing.
 3. In every state, save the page's markup with the computed styles it needs, or the compiled stylesheet next to it, plus the font files.
 4. Apply the same pitfalls as above: disabled transitions, per state id prefixes, measured target positions.
+
+When the flow has many states (autosave, modals, a live preview pane, several logins), markup capture gets heavy. A lighter variant that holds up: per narrated beat, save a 2x screenshot of the settled state plus the boxes of the cursor target and the area the camera should push into, and build the composition from that manifest. The pixels are real, so keep pushes at or under about 1.9x. `references/how-to-videos.md` has the recorder rules (log in through the API, measure without scrolling, follow new-tab links in the same tab, wait for the app shell, undo every demo edit afterwards).
 
 ### C. A public website or a live product you cannot run
 
